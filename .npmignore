@@ -1,1 +1,7 @@
 npm-debug.log
+src/
+test/
+examples/
+rollup.config.js
+eslint.config.js
+yarn.lock

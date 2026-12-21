@@ -1,42 +1,54 @@
 {
   "name": "code-view",
-  "version": "1.0.1",
-  "description": "code-view for highlight code",
-  "main": "dist/code.js",
+  "version": "1.0.2",
+  "description": "A lightweight, fast code syntax highlighter with Sublime Monakai theme",
+  "main": "dist/code.cjs.js",
+  "module": "dist/code.esm.mjs",
+  "browser": "dist/code.min.js",
+  "exports": {
+    ".": {
+      "import": "./dist/code.esm.mjs",
+      "require": "./dist/code.cjs.js",
+      "browser": "./dist/code.min.js"
+    }
+  },
   "scripts": {
     "build": "rollup -c --environment NODE_ENV:production",
     "start": "rollup -c --environment NODE_ENV:development -w --sourcemap",
-    "lint": "eslint --ext .js src"
+    "lint": "eslint src test",
+    "test": "node --test test/*.test.mjs"
   },
   "author": "listen80",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/listen80/code-view.git"
   },
-  "devDependencies": {
-    "@babel/core": "^7.15.8",
-    "@babel/eslint-parser": "^7.16.3",
-    "@babel/plugin-transform-runtime": "^7.16.4",
-    "@babel/preset-env": "^7.15.8",
-    "@rollup/plugin-alias": "^3.1.8",
-    "@rollup/plugin-babel": "^5.3.0",
-    "@rollup/plugin-commonjs": "^21.0.0",
-    "@rollup/plugin-node-resolve": "^13.0.5",
-    "eslint": "^7.3.0",
-    "eslint-config-standard": "^16.0.3",
-    "eslint-friendly-formatter": "^4.0.1",
-    "rollup": "^2.58.0",
-    "rollup-plugin-html2": "^3.1.0",
-    "rollup-plugin-livereload": "^2.0.5",
-    "rollup-plugin-replace": "^2.2.0",
-    "rollup-plugin-scss": "^4.0.1",
-    "rollup-plugin-serve": "^1.1.0",
-    "rollup-plugin-terser": "^7.0.2",
-    "sass": "^1.7.2"
+  "homepage": "https://github.com/listen80/code-view#readme",
+  "bugs": {
+    "url": "https://github.com/listen80/code-view/issues"
   },
   "keywords": [
     "code",
-    "highlight"
+    "highlight",
+    "syntax",
+    "monakai"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-replace": "^6.0.2",
+    "@rollup/plugin-terser": "^1.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-standard-flat": "^17.1.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-n": "^17.24.0",
+    "eslint-plugin-promise": "^7.3.0",
+    "rollup": "^4.71.1",
+    "rollup-plugin-serve": "^3.0.0"
+  },
+  "resolutions": {
+    "flatted": "^3.6.1"
+  },
+  "readme": "README.md"
 }
