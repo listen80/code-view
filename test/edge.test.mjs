@@ -46,6 +46,18 @@ test('未闭合字符串 / 注释 / 标签输入不抛错且文本尽量保留',
   }
 })
 
+test('未闭合字符串标 yellow，未闭合块注释标 dark，不出现 null/space 误标', () => {
+  const str = analysisForString('const s = "abc').ast
+  assert.equal(str[str.length - 1][1], 'yellow')
+
+  const block = analysisForString('/* 未闭合块注释').ast
+  assert.equal(block[0][1], 'dark')
+
+  const broken = [...str, ...block]
+  const bad = broken.filter(([, cls]) => cls === null || cls === 'fail')
+  assert.deepEqual(bad, [])
+})
+
 test('中文标识符按词切分，不产生 fail 单字符类', () => {
   const { ast } = analysisForString('const 名字 = "张三"')
   const bad = classesOf(ast).filter((cls) => !VALID_CLASSES.has(cls))

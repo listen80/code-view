@@ -100,10 +100,14 @@ const { ast, lan } = code(source, indent)
 
 ### 阶段 2 — 解析器重构（核心，测试做安全网）
 
-- [ ] 2.1 去掉模块级全局状态：把 `source / i / ast / cache` 收进 `Scanner` 上下文对象，函数显式传参，入口 `new Scanner(s)`。
-- [ ] 2.2 分词法层：`lexer`（字符 / 数字 / 词 / 空白 / 换行）→ 各语言规则（串、注释、正则、标签、选择器）→ 输出 `[text, cls]`；三套扫描器复用公共原语。
-- [ ] 2.3 词条表独立成 `data/*.js`，为注册新语言留口。
-- [ ] 2.4 容错：未闭合串 / 注释在 EOF 正常收尾，不吞后续内容；中文及扩展标识符按“词”整体处理。
+- [x] 2.1 去掉模块级全局状态：`source / i / ast / cache` 收进 `Scanner` 上下文对象，函数显式传参，入口 `new Scanner(s)`。
+- [x] 2.2 分词法层：`chars.js`（字符分类纯函数）→ `scanner.js`（扫描上下文）→ `rules/`（source / markup / css 三套规则）；三套扫描器复用公共原语。
+- [x] 2.3 词条表独立成 `data/lexicons.js`，为注册新语言留口。
+- [x] 2.4 容错：未闭合串标 `yellow`、未闭合块注释兜底 `dark`，不再出现 `null` / `space` 误标。
+
+> 阶段 2 结果：解析器由单文件 935 行拆为 `scanner.js(43) + chars.js(28) + rules/source.js(360) + rules/markup.js(241) + rules/css.js(300) + 入口(22)`；模块级 `let` 全局状态全部移除，每次调用独立 `Scanner` 实例。重构前后 9 个样例 AST 逐字对比零回退；`lint` 零告警，`test` 15 条全过，`build` 正常。
+>
+> 遗留（阶段 3 处理）：模板串 / 正则 / 中文标识符的精细着色；CSS 独立语言判定；规则间仍有少量重复原语可进一步下沉到 scanner。
 
 ### 阶段 3 — 能力与工程化（按需）
 
