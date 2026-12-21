@@ -16,9 +16,10 @@ let token, style, cache, match, i, analysis
 function inArray (value, arr) {
   for (let x = 0, len = arr.length; x < len; x++) {
     if (arr[x] === value) {
-      return 1
+      return true
     }
   }
+  return false
 }
 
 function push (cache, style) {
@@ -210,7 +211,7 @@ function handleSpace () {
   }
 }
 
-function hanldeNumber () {
+function handleNumber () {
   style = purple
   cache = token
   while (true) {
@@ -388,20 +389,6 @@ function analysisForCSSCode () {
         } else if (token === ';') {
           handle(white)
           break
-        } else if (token === '#') {
-          cache = match = token
-          i++
-          token = source[i]
-          if (isHex(token)) {
-            getHex()
-            cache = match + cache
-            style = purple
-            push(cache, style)
-          } else {
-            style = white
-            push(cache, style)
-            i++
-          }
         } else if (token === '#') {
           cache = match = token
           i++
@@ -862,7 +849,7 @@ function analysisForSourceCode () {
         }
       }
     } else {
-      hanldeNumber()
+      handleNumber()
     }
   }
 

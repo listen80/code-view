@@ -7,7 +7,7 @@ export function analysisForElement (element) {
   if (!element.codes) {
     const firstChild = element.firstChild
     const raw = firstChild ? firstChild.nodeValue : element.innerText
-    const { ast, lan } = analysisForString((raw || '').replace(/^\s+|\s+$/g, ''), element.getAttribute('code'))
+    const { ast, lan } = analysisForString((raw || '').replace(/^\s+|\s+$/g, ''))
     element.codes = ast
     element.setAttribute('code', lan)
 

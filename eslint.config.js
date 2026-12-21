@@ -1,10 +1,12 @@
-const standard = require('eslint-config-standard-flat')
+import standardPackage from 'eslint-config-standard-flat'
 
-module.exports = [
+const standard = standardPackage.default || standardPackage
+
+export default [
   {
     ignores: ['dist/**', 'scripts/**']
   },
-  standard.default || standard,
+  standard,
   {
     files: ['src/**/*.js', 'test/**/*.mjs'],
     languageOptions: {

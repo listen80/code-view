@@ -34,6 +34,7 @@
     "monakai"
   ],
   "license": "MIT",
+  "type": "module",
   "devDependencies": {
     "@rollup/plugin-commonjs": "^29.1.2",
     "@rollup/plugin-node-resolve": "^16.1.0",
