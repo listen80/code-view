@@ -55,12 +55,12 @@ test('HTML 样例：语言判定为 html，标签与属性着色', () => {
   assert.deepEqual(classesOf(ast), ['green', 'line', 'red', 'space', 'white', 'yellow'])
 })
 
-test('类 CSS 样例：按启发式归为 js，文本无损还原', () => {
+test('CSS 样例：判定为 css，属性/颜色/单位着色，文本无损还原', () => {
   const { ast, lan } = analysisForString(CSS_SAMPLE)
-  assert.equal(lan, 'js')
+  assert.equal(lan, 'css')
   assert.equal(textOf(ast), CSS_SAMPLE)
-  assert.equal(ast.length, 32)
-  assert.deepEqual(classesOf(ast), ['line', 'purple', 'red', 'space', 'white'])
+  assert.equal(ast.length, 27)
+  assert.deepEqual(classesOf(ast), ['green', 'line', 'purple', 'red', 'ryan i', 'space', 'white'])
 })
 
 test('关键字 / 内置对象 / 常量 样式归类正确', () => {

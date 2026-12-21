@@ -359,15 +359,7 @@ export function analyzeSourceCode (sc) {
 
   function handleSpace () {
     sc.style = space
-    sc.cache = sc.token
-    while (true) {
-      sc.token = source[++sc.i]
-      if (isSpace(sc.token)) {
-        sc.cache += sc.token
-      } else {
-        sc.push(sc.cache, sc.style)
-        break
-      }
-    }
+    sc.cache = sc.readSpace()
+    sc.push(sc.cache, sc.style)
   }
 }

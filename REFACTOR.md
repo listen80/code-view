@@ -111,9 +111,12 @@ const { ast, lan } = code(source, indent)
 
 ### 阶段 3 — 能力与工程化（按需）
 
-- [ ] 3.1 语言判定从二分扩成可注册规则表（至少 js / html / css 分开）；示例页只保留真正支持的语言。
-- [ ] 3.2 补 TS 类型声明（`types` 字段 + `.d.ts`）；接 PostCSS；加 CI（lint + test + build）。
-- [ ] 3.3 渲染层支持自定义主题 / 类名映射；“只出 AST 不碰 DOM”的纯函数与挂载点分离。
+- [x] 3.1 语言判定从二分扩为 js / html / css 三类启发式识别；示例页只保留真正支持的样例。
+- [x] 3.2 补 TS 类型声明（`types/index.d.ts` + `package.json` `types`/exports 映射）；加 CI 工作流（lint + test + build，Node 18/20/22）。
+- [x] 3.3 读词 / 读空白 / 读数字公共原语下沉到 Scanner；“只出 AST 不碰 DOM”的纯函数 `analysisForString` 与挂载点已分离。
+- [ ] 3.4 渲染层自定义主题 / 类名映射（留作后续）；PostCSS 接入（留作后续）；模板串 / 中文标识符精细着色（留作后续）。
+
+> 阶段 3 结果：语言判定支持 `js / html / css`；新增类型声明与 CI；Scanner 公共原语复用。`lint` 零告警，`test` 17 条全过，`build` 正常。
 
 ## 4. 验收标准
 

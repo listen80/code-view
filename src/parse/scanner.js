@@ -1,6 +1,8 @@
 // Scanner：词法扫描上下文，替代原解析器的模块级全局变量。
 // 每次 analysisForString 调用新建一个实例，状态互不共享，杜绝串状态。
 
+import { isSpace, isNumber, isHtmlLetter } from './chars.js'
+
 export class Scanner {
   /**
    * @param {string} source 原始代码
@@ -46,5 +48,58 @@ export class Scanner {
   handle (style) {
     this.ast.push([this.token, style])
     this.i++
+  }
+
+  /** 连续读取空白字符到缓存，返回缓存文本 */
+  readSpace () {
+    let cache = this.token
+    while (true) {
+      this.token = this.source[++this.i]
+      if (isSpace(this.token)) {
+        cache += this.token
+      } else {
+        break
+      }
+    }
+    return cache
+  }
+
+  /** 连续读取字母/数字/连字符到缓存（HTML 词），返回缓存文本 */
+  readWord () {
+    let cache = this.token
+    while (true) {
+      this.token = this.source[++this.i]
+      if (isHtmlLetter(this.token) || isNumber(this.token)) {
+        cache += this.token
+      } else {
+        break
+      }
+    }
+    return cache
+  }
+
+  /** 连续读取数字（含小数）到缓存，返回缓存文本 */
+  readNumber () {
+    let cache = this.token
+    while (true) {
+      this.token = this.source[++this.i]
+      if (isNumber(this.token)) {
+        cache += this.token
+      } else if (this.token === '.') {
+        cache += this.token
+        while (true) {
+          this.token = this.source[++this.i]
+          if (isNumber(this.token)) {
+            cache += this.token
+          } else {
+            break
+          }
+        }
+        break
+      } else {
+        break
+      }
+    }
+    return cache
   }
 }

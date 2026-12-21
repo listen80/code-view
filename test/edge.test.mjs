@@ -83,6 +83,21 @@ test('空串与纯空白输入不抛错', () => {
   assert.doesNotThrow(() => analysisForString('   \n\t '))
 })
 
+test('语言判定：html / css / js 三类正确归类', () => {
+  assert.equal(analysisForString('<div class="x">a</div>').lan, 'html')
+  assert.equal(analysisForString('.a { color: #fff; }').lan, 'css')
+  assert.equal(analysisForString('const a = 1').lan, 'js')
+})
+
+test('CSS 规则：属性名、颜色、单位分别着色', () => {
+  const { ast, lan } = analysisForString('.header {\n  color: #fff;\n  padding: 10px;\n}')
+  assert.equal(lan, 'css')
+  const byText = new Map(ast.map(([text, cls]) => [text, cls]))
+  assert.equal(byText.get('color'), 'ryan i')
+  assert.equal(byText.get('#fff'), 'purple')
+  assert.equal(byText.get('px'), 'red')
+})
+
 test('indent=0 不剥离前导空白', () => {
   const { ast } = analysisForString('  const a = 1', 0)
   assert.equal(textOf(ast), '  const a = 1')

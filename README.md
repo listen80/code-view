@@ -67,7 +67,7 @@ code(el)
 返回词法分析结果 `{ ast, lan }`：
 
 - `ast`：`[[文本片段, 样式类], ...]` 序列
-- `lan`：判定出的语言，`js` 或 `html`
+- `lan`：判定出的语言，`js` / `html` / `css`
 
 ```js
 const source = 'const a = 100'

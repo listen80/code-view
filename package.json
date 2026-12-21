@@ -5,8 +5,10 @@
   "main": "dist/code.cjs.js",
   "module": "dist/code.esm.mjs",
   "browser": "dist/code.min.js",
+  "types": "types/index.d.ts",
   "exports": {
     ".": {
+      "types": "./types/index.d.ts",
       "import": "./dist/code.esm.mjs",
       "require": "./dist/code.cjs.js",
       "browser": "./dist/code.min.js"
