@@ -18,7 +18,9 @@ export function createList (codes) {
     }
   }
 
-  ol.style.paddingLeft = String(count).length / 2 + 1.3 + 'em'
   ol.appendChild(li)
+  // 行号占位按位数留出固定宽度：1 位 1.8em，每多一位再加 0.6em
+  const digits = String(Math.max(count, 1)).length
+  ol.style.paddingLeft = (1.8 + (digits - 1) * 0.6) + 'em'
   return ol
 }

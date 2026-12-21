@@ -56,8 +56,7 @@ export default {
     {
       name: 'code',
       file: 'dist/code.min.js',
-      format: 'umd',
-      intro: '// const DEVELOPMENT = '
+      format: 'umd'
     },
     // Node / CommonJS 产物
     {

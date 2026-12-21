@@ -67,3 +67,7 @@ xmp[code], pre[code] {
 [code] .green {
   color: #a6e22e;
 }
+
+[code] .dark {
+  color: #75715e;
+}

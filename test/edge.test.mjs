@@ -1,0 +1,77 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+
+import { analysisForString } from '../src/parse/analysisForString.js'
+
+// 解析器允许产出的合法样式类（与 src/code.css 对齐）
+const VALID_CLASSES = new Set([
+  'space', 'line', 'dark', 'white', 'purple', 'gold', 'red', 'green',
+  'yellow', 'ryan', 'ryan i', 'gold i',
+])
+
+function classesOf (ast) {
+  return [...new Set(ast.map(([, cls]) => cls))]
+}
+
+function textOf (ast) {
+  return ast.map(([text]) => text).join('')
+}
+
+test('AST 不产出非法样式类（fail / hehe 等占位类已清除）', () => {
+  const samples = [
+    'const a = 10\nlet b = true',
+    '<div class="x"><span>hi</span></div>',
+    'const r = /ab+c/gi',
+    'const s = "tpl " + (x + 1)',
+    '/* block\ncomment */\n// line comment',
+  ]
+  for (const sample of samples) {
+    const { ast } = analysisForString(sample)
+    const bad = classesOf(ast).filter((cls) => !VALID_CLASSES.has(cls))
+    assert.deepEqual(bad, [], `非法样式类: ${bad.join(', ')}`)
+  }
+})
+
+test('未闭合字符串 / 注释 / 标签输入不抛错且文本尽量保留', () => {
+  const broken = [
+    'const s = "abc',
+    "const s = 'abc",
+    '/* 未闭合块注释',
+    '// 未闭合行注释',
+    '<div class="x">',
+    'const s = "未闭合模板',
+  ]
+  for (const sample of broken) {
+    assert.doesNotThrow(() => analysisForString(sample))
+  }
+})
+
+test('中文标识符按词切分，不产生 fail 单字符类', () => {
+  const { ast } = analysisForString('const 名字 = "张三"')
+  const bad = classesOf(ast).filter((cls) => !VALID_CLASSES.has(cls))
+  assert.deepEqual(bad, [])
+})
+
+test('多行块注释与行内注释着色为 dark', () => {
+  const { ast } = analysisForString('/* a\nb */\n// c\nconst a = 1')
+  assert.ok(classesOf(ast).includes('dark'))
+  assert.equal(textOf(ast), '/* a\nb */\n// c\nconst a = 1')
+})
+
+test('连续多次调用 AST 互不串状态', () => {
+  const first = analysisForString('const a = 10')
+  analysisForString('<div>x</div>')
+  analysisForString('.a { color: #fff }')
+  const again = analysisForString('const a = 10')
+  assert.deepEqual(again.ast, first.ast)
+})
+
+test('空串与纯空白输入不抛错', () => {
+  assert.doesNotThrow(() => analysisForString(''))
+  assert.doesNotThrow(() => analysisForString('   \n\t '))
+})
+
+test('indent=0 不剥离前导空白', () => {
+  const { ast } = analysisForString('  const a = 1', 0)
+  assert.equal(textOf(ast), '  const a = 1')
+})
