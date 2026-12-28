@@ -8,7 +8,7 @@ import terser from '@rollup/plugin-terser'
 import serve from 'rollup-plugin-serve'
 
 // CSS 不打进 JS 产物，把 src/code.css 轻量压缩后拷贝到 dist/code.css
-function minifyCss(css) {
+function minifyCss (css) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
@@ -16,10 +16,10 @@ function minifyCss(css) {
     .trim()
 }
 
-function copyCss() {
+function copyCss () {
   return {
     name: 'copy-css',
-    generateBundle() {
+    generateBundle () {
       const src = join('src', 'code.css')
       const out = join('dist', 'code.css')
       mkdirSync(dirname(out), { recursive: true })
